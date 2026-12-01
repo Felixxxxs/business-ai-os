@@ -1,0 +1,33 @@
+# Secrets & credentials: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Claude Code: personal settings stay local; skills/rules/hooks/agents are shared via git
+.claude/settings.local.json
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp / backup files
+*.bkp
+*.tmp
+~$*
+
+# Logs
+*.log
