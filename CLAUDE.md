@@ -42,7 +42,9 @@ marketing-sales/
   content/ · events/ · outbound/ · inbound/
 product/                   product-overview.md, roadmap.md, features/, research/
 coach/                     founder coaching: profile, commitments, sessions
-restricted/                material that must never reach a cloud model
+restricted/                blocked for Claude: transcripts, NDA material
+.claude/                   hooks, rules, settings (the data protection layer)
+docs/                      data-protection.md
 ```
 
 ## Core conventions (always apply)
@@ -54,6 +56,7 @@ restricted/                material that must never reach a cloud model
 - Interaction logs: `interactions/YYYY-MM-DD-{type}-{label}.md`, append-only.
 - Every change to an entity is also reflected in its domain overview, in the same response.
 - Before creating any customer-facing content, read `knowledge_base/company/brand_guidelines.md`.
+- Data protection: `.claude/rules/data-classification.md` (always on). Hosting tier: {{HOSTING_TIER}} (`docs/data-protection.md`).
 
 ## Knowledge base
 
@@ -68,6 +71,6 @@ Load on demand, by task. Never bulk-read. One fact lives in one file; everywhere
 - Never delete a row from an overview: push its `follow_up_again_at` date instead. Overviews are permanent records.
 - Never edit existing files in `interactions/` or any `*-log/` archive folder.
 - Never commit `.env`, keys, or paste secrets into any file or prompt.
-- Never read material in `restricted/`. Never put product source code or production data into this repo.
+- Never read or work around the block on `restricted/` and `*.restricted.*`. Never put product source code or production data into this repo.
 - Never state prices, legal terms or certification claims in customer-facing text without checking the knowledge base source.
 - Never send anything on a person's behalf. Drafts only; humans send.

@@ -4,6 +4,14 @@ All notable changes to this template are documented here. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
+### Added
+- Data protection layer: a prompt scanner that stops credentials, IBANs, card and social security numbers before a prompt is sent; a shell guard and deny rules that block `restricted/` folders and `*.restricted.*` files; a guard that blocks edits to secret files and to append-only logs.
+- Data classes (`public`, `internal`, `confidential`, `restricted`) with a routing policy, and model hosting tiers: `docs/data-protection.md`.
+- Always-on rule `.claude/rules/data-classification.md`.
+- Regression suite for the hooks (`.claude/hooks/test-hooks.sh`), run in CI on Linux and macOS, with and without `jq`.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use or reference this template, please cite it as below."
 title: "business-ai-os: AI Business Operating System"
-abstract: "A Claude Code template that gives founders and small teams a markdown-based operating system for their company. Version 0.1.0 ships the folder structure: knowledge base, CRM, operations, product and coaching."
+abstract: "A Claude Code template that gives founders and small teams a markdown-based operating system for their company. It ships the folder structure (knowledge base, CRM, operations, product, coaching) and a data protection layer of hooks and rules."
 type: software
 license: MIT
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-01
 authors:
   - given-names: Felix

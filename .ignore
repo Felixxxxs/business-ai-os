@@ -1,0 +1,7 @@
+# Excluded from ripgrep-based search (Claude Code's Grep) so restricted content is not
+# surfaced by repo-wide searches. Defense in depth next to the deny rules in settings.json.
+restricted/
+**/restricted/
+*.restricted.*
+.env
+.env.*

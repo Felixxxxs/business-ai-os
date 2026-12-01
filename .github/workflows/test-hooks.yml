@@ -1,0 +1,24 @@
+name: test-hooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hooks:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hook tests (with jq)
+        run: bash .claude/hooks/test-hooks.sh
+      - name: Hook tests (without jq)
+        run: |
+          mkdir -p /tmp/nojq
+          for b in bash sed grep tr cat date dirname basename head awk wc sort find mktemp touch rm mkdir printf stat uname git timeout sleep; do
+            p=$(type -P "$b") && ln -sf "$p" /tmp/nojq/"$b"
+          done
+          PATH=/tmp/nojq bash .claude/hooks/test-hooks.sh

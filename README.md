@@ -6,7 +6,7 @@
 
 It is not an app. It is a folder of markdown files. Editing business documents *is* the work, and Claude does most of the editing.
 
-> Status: **v0.1.0, the structure.** This first version ships the folders, the templates and the conventions. The procedures that operate on them (skills, hooks, agents) follow step by step: see the [roadmap](ROADMAP.md). The structure comes from a system that has run a real B2B company for months.
+> Status: **v0.2.0, the structure and the data protection layer.** This version ships the folders, the templates, the conventions and the guardrails for sensitive data. The procedures that operate on them (skills, agents, further hooks) follow step by step: see the [roadmap](ROADMAP.md). The structure comes from a system that has run a real B2B company for months.
 
 ## Why
 
@@ -33,7 +33,9 @@ marketing-sales/
 business/                 finance/ · operations/ · hr/ · legal/ · procurement/
 product/                  overview, roadmap, features/, research/
 coach/                    founder coaching: profile, commitments, sessions
-restricted/               material that must never reach a cloud model
+restricted/               blocked for Claude: transcripts, NDA material
+.claude/                  hooks, rules, settings: the data protection layer
+docs/                     data-protection.md
 ```
 
 ## How the parts fit
@@ -44,7 +46,21 @@ restricted/               material that must never reach a cloud model
 | Knowledge | `knowledge_base/` | The single source of truth for company and market knowledge. Loaded on demand, one fact in one file. |
 | Entities | `marketing-sales/crm/`, `marketing-sales/events/` | Every relationship is a folder: a profile, an append-only interaction history, unsent drafts. |
 | Overviews | one table per domain | A permanent record with one row per entity and a follow-up date on every active row. Nothing lives only in someone's head. |
-| Restricted zone | `restricted/` | Transcripts, NDA material and anything with real contact details stay out of prompts. |
+| Restricted zone | `restricted/` | Transcripts, NDA material and anything with real contact details are blocked for Claude. |
+
+## Data protection
+
+A business brain holds customer conversations and deal terms. Before you put real data in, read [docs/data-protection.md](docs/data-protection.md).
+
+| Built in | What it does |
+|---|---|
+| Data classes | `public` · `internal` · `confidential` · `restricted`, with a routing policy per class |
+| Restricted zone | `restricted/` folders and `*.restricted.*` files are blocked for Claude (deny rules, shell guard, search exclusion) |
+| Prompt scanner | Stops prompts containing credentials, IBANs, card or social security numbers before they are sent |
+| Secret and log guard | Blocks edits to `.env` and key files, and to append-only interaction logs |
+| Hosting tiers | From the Anthropic API to Claude in an EU region, a privacy gateway, or a self-hosted model |
+
+These controls reduce risk; they are not a sandbox. Details and limits: [docs/data-protection.md](docs/data-protection.md). The hooks have a regression suite: `bash .claude/hooks/test-hooks.sh`.
 
 ## Maintainer
 
