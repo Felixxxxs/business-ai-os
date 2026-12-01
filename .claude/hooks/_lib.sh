@@ -7,9 +7,9 @@ set -u
 
 # Blank out content/description so a written file body cannot spoof a key name.
 _hook_strip_bulk() {
-  tr -d '\n' | sed \
-    -e 's/"content"[[:space:]]*:[[:space:]]*"\(\\.\|[^"\\]\)*"/"content":""/g' \
-    -e 's/"description"[[:space:]]*:[[:space:]]*"\(\\.\|[^"\\]\)*"/"description":""/g'
+  tr -d '\n' | sed -E \
+    -e 's/"content"[[:space:]]*:[[:space:]]*"(\\.|[^"\\])*"/"content":""/g' \
+    -e 's/"description"[[:space:]]*:[[:space:]]*"(\\.|[^"\\])*"/"description":""/g'
 }
 
 _hook_unescape() { sed -e 's/\\"/"/g' -e 's/\\\\/\\/g'; }
@@ -20,7 +20,7 @@ hook_command() {
     printf '%s' "$1" | jq -r '.tool_input.command // ""' 2>/dev/null && return
   fi
   printf '%s' "$1" | _hook_strip_bulk \
-    | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p' \
+    | sed -n -E 's/.*"command"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*/\1/p' \
     | _hook_unescape
 }
 
@@ -31,7 +31,7 @@ hook_file_path() {
     fp=$(printf '%s' "$1" | jq -r '.tool_input.file_path // ""' 2>/dev/null)
   else
     fp=$(printf '%s' "$1" | _hook_strip_bulk \
-      | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p' \
+      | sed -n -E 's/.*"file_path"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*/\1/p' \
       | _hook_unescape)
   fi
   printf '%s' "$fp" | tr '\\' '/' | sed 's#//#/#g'
@@ -50,6 +50,6 @@ hook_prompt() {
     printf '%s' "$1" | jq -r '.prompt // ""' 2>/dev/null && return
   fi
   printf '%s' "$1" | tr -d '\n' \
-    | sed -n 's/.*"prompt"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p' \
+    | sed -n -E 's/.*"prompt"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*/\1/p' \
     | _hook_unescape
 }

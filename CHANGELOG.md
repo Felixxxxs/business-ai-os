@@ -4,6 +4,11 @@ All notable changes to this template are documented here. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-01
+
+### Fixed
+- Hooks on macOS without `jq`: the fallback parser relied on a GNU-only `sed` pattern, so BSD `sed` extracted nothing and every check let the call pass. The fallback now uses portable extended regular expressions.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

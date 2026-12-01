@@ -6,7 +6,7 @@
 
 It is not an app. It is a folder of markdown files. Editing business documents *is* the work, and Claude does most of the editing.
 
-> Status: **v0.2.0, the structure and the data protection layer.** This version ships the folders, the templates, the conventions and the guardrails for sensitive data. The procedures that operate on them (skills, agents, further hooks) follow step by step: see the [roadmap](ROADMAP.md). The structure comes from a system that has run a real B2B company for months.
+> Status: **v0.2.1, the structure and the data protection layer.** This version ships the folders, the templates, the conventions and the guardrails for sensitive data. The procedures that operate on them (skills, agents, further hooks) follow step by step: see the [roadmap](ROADMAP.md). The structure comes from a system that has run a real B2B company for months.
 
 ## Why
 
