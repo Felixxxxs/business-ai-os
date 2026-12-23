@@ -1,6 +1,6 @@
 # Roadmap
 
-The template grows in steps. Each version adds one layer on top of the structure. Shipped so far: the structure (0.1.0) and the data protection layer (0.2.0). No dates, and the order may change.
+The template grows in steps. Each version adds one layer on top of the structure. Shipped so far: the structure (0.1.0), the data protection layer (0.2.0) and the working rules (0.3.0). No dates, and the order may change.
 
 - **Entity state.** A machine-readable state per CRM entity, so the next action and the follow-up date of every relationship can be read without parsing prose.
 - **Skills.** Repeatable procedures as commands: an onboarding interview, logging an interaction, preparing a touchpoint, briefings.

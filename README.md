@@ -6,7 +6,7 @@
 
 It is not an app. It is a folder of markdown files. Editing business documents *is* the work, and Claude does most of the editing.
 
-> Status: **v0.2.1, the structure and the data protection layer.** This version ships the folders, the templates, the conventions and the guardrails for sensitive data. The procedures that operate on them (skills, agents, further hooks) follow step by step: see the [roadmap](ROADMAP.md). The structure comes from a system that has run a real B2B company for months.
+> Status: **v0.3.0, the structure, the data protection layer and the working rules.** This version ships the folders, the templates, the conventions, the guardrails for sensitive data and the rules that keep Claude grounded in your knowledge base. The procedures that operate on them (skills, agents, further hooks) follow step by step: see the [roadmap](ROADMAP.md). The structure comes from a system that has run a real B2B company for months.
 
 ## Why
 
@@ -34,7 +34,7 @@ business/                 finance/ · operations/ · hr/ · legal/ · procuremen
 product/                  overview, roadmap, features/, research/
 coach/                    founder coaching: profile, commitments, sessions
 restricted/               blocked for Claude: transcripts, NDA material
-.claude/                  hooks, rules, settings: the data protection layer
+.claude/                  hooks, rules, settings: data protection and working rules
 docs/                     data-protection.md
 ```
 
@@ -61,6 +61,16 @@ A business brain holds customer conversations and deal terms. Before you put rea
 | Hosting tiers | From the Anthropic API to Claude in an EU region, a privacy gateway, or a self-hosted model |
 
 These controls reduce risk; they are not a sandbox. Details and limits: [docs/data-protection.md](docs/data-protection.md). The hooks have a regression suite: `bash .claude/hooks/test-hooks.sh`.
+
+## Working rules
+
+Three rules in `.claude/rules/` shape how Claude works in the brain. Edit them as your business grows.
+
+| Rule | What it does |
+|---|---|
+| Context discipline | Overviews before entity folders, targeted reads instead of bulk reads. Keeps sessions fast and cheap. |
+| Knowledge loading | Maps task types to the knowledge base files Claude must read first: brand guidelines before any outward text, the pricing file before any price. |
+| Customer-facing style | Loaded only when working in `marketing-sales/` or on a draft: one ask per message, no unbacked claims, drafts only. |
 
 ## Maintainer
 

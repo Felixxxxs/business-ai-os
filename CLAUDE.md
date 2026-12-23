@@ -43,7 +43,7 @@ marketing-sales/
 product/                   product-overview.md, roadmap.md, features/, research/
 coach/                     founder coaching: profile, commitments, sessions
 restricted/                blocked for Claude: transcripts, NDA material
-.claude/                   hooks, rules, settings (the data protection layer)
+.claude/                   hooks, rules, settings (data protection, working rules)
 docs/                      data-protection.md
 ```
 
@@ -60,7 +60,7 @@ docs/                      data-protection.md
 
 ## Knowledge base
 
-Load on demand, by task. Never bulk-read. One fact lives in one file; everywhere else links to it.
+Load on demand, by task: `.claude/rules/knowledge-loading.md` maps task types to mandatory reads. Never bulk-read. One fact lives in one file; everywhere else links to it.
 
 ## Git workflow
 

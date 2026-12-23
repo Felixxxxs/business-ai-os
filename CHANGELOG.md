@@ -4,6 +4,11 @@ All notable changes to this template are documented here. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
+### Added
+- Working rules in `.claude/rules/`: `context-discipline.md` (overviews first, targeted reads), `knowledge-loading.md` (task types mapped to mandatory knowledge base reads) and `style-customer-facing.md` (obligations for outward text, scoped to `marketing-sales/` and drafts).
+
 ## [0.2.1] - 2026-12-01
 
 ### Fixed
